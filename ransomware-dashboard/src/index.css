@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RansomShield — Design System
+   Dark-themed SOC analyst dashboard
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Background layers ── */
+  --bg-root:      #06080f;
+  --bg-surface:   #0c1021;
+  --bg-card:      #111628;
+  --bg-card-alt:  #161c33;
+  --bg-hover:     #1a2240;
+  --bg-input:     #0e1225;
+
+  /* ── Borders ── */
+  --border:       rgba(99, 119, 175, 0.15);
+  --border-glow:  rgba(0, 210, 255, 0.25);
+
+  /* ── Text ── */
+  --text-primary:   #e4e8f7;
+  --text-secondary: #8892b0;
+  --text-muted:     #5a6480;
+  --text-heading:   #f0f2fa;
+
+  /* ── Accent — Cyan ── */
+  --accent:         #00d2ff;
+  --accent-dim:     rgba(0, 210, 255, 0.12);
+  --accent-glow:    rgba(0, 210, 255, 0.35);
+
+  /* ── Severity colors ── */
+  --critical:       #ff3b5c;
+  --critical-dim:   rgba(255, 59, 92, 0.12);
+  --critical-glow:  rgba(255, 59, 92, 0.30);
+
+  --high:           #ff8c42;
+  --high-dim:       rgba(255, 140, 66, 0.12);
+
+  --medium:         #ffc844;
+  --medium-dim:     rgba(255, 200, 68, 0.12);
+
+  --low:            #4ade80;
+  --low-dim:        rgba(74, 222, 128, 0.12);
+
+  --safe:           #22d3a7;
+  --safe-dim:       rgba(34, 211, 167, 0.12);
+
+  /* ── Spacing ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+
+  /* ── Radii ── */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+
+  /* ── Typography ── */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(0, 210, 255, 0.08);
+  --shadow-danger: 0 0 20px rgba(255, 59, 92, 0.12);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+html {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-root);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* subtle grid bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 119, 175, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 119, 175, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ── Utility animations ─────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
